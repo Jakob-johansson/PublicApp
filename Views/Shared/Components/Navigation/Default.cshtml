@@ -1,0 +1,8 @@
+﻿@model IEnumerable<PublicApp.Core.Models.Page>
+
+@foreach (var p in Model)
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" href="/@p.Slug">@p.Title</a>
+    </li>
+}

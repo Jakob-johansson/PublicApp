@@ -1,0 +1,23 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Fel";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <i class="bi bi-exclamation-circle-fill text-danger mb-4" style="font-size: 4rem;"></i>
+            <h1 class="fw-bold text-danger">Något gick fel</h1>
+            <p class="text-muted mb-4">Ett fel uppstod när din förfrågan behandlades. Försök igen senare.</p>
+
+            @if (Model.ShowRequestId)
+            {
+                <p class="small text-muted">
+                    <strong>Förfrågnings-ID:</strong> <code>@Model.RequestId</code>
+                </p>
+            }
+
+            <a href="/" class="btn btn-primary mt-3">
+                <i class="bi bi-house me-2"></i>Tillbaka till startsidan
+            </a>

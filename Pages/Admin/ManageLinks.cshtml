@@ -1,0 +1,78 @@
+﻿@page "{pageId:int}"
+@model PublicApp.Pages.Admin.ManageLinksModel
+@{
+    ViewData["Title"] = "Hantera länkar";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">Länkar för "@Model.CurrentPage?.Title"</h2>
+                <a href="/Admin" class="btn btn-outline-secondary">Tillbaka</a>
+            </div>
+
+            <!-- Lägg till ny länk -->
+            <div class="card shadow-sm rounded-4 border-0 mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Lägg till länk</h5>
+                    <form method="post" asp-page-handler="Add" asp-route-pageId="@Model.CurrentPage?.Id">
+                        <div class="row g-3">
+                            <div class="col-md-5">
+                                <input asp-for="NewLink.Title" class="form-control" placeholder="Länktext" />
+                            </div>
+                            <div class="col-md-5">
+                                <input asp-for="NewLink.Url" class="form-control" placeholder="https://..." />
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-plus-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Lista befintliga länkar -->
+            <div class="card shadow-sm rounded-4 border-0">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Länktext</th>
+                                <th>URL</th>
+                                <th>Åtgärder</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.CurrentPage?.Links != null && Model.CurrentPage.Links.Any())
+                            {
+                                @foreach (var link in Model.CurrentPage.Links)
+                                {
+                                    <tr>
+                                        <td class="align-middle">@link.Title</td>
+                                        <td class="align-middle"><a href="@link.Url" target="_blank">@link.Url</a></td>
+                                        <td class="align-middle">
+                                            <form method="post" asp-page-handler="Delete" asp-route-linkId="@link.Id" asp-route-pageId="@Model.CurrentPage.Id">
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-3">Inga länkar ännu</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

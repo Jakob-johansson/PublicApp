@@ -1,0 +1,196 @@
+﻿@page "{id:int}"
+@model PublicApp.Pages.Admin.EditModel
+@{
+    ViewData["Title"] = "Redigera sida";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm rounded-4 border-0">
+                <div class="card-body p-5">
+                    <h2 class="fw-bold mb-4">Redigera sida</h2>
+
+                    <form method="post" id="edit-form">
+                        <input type="hidden" asp-for="Page.Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="Page.Title" class="form-label fw-semibold">Titel</label>
+                            <input asp-for="Page.Title" class="form-control form-control-lg" />
+                            <span asp-validation-for="Page.Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Page.Slug" class="form-label fw-semibold">Slug (URL)</label>
+                            <div class="input-group">
+                                <span class="input-group-text text-muted">/</span>
+                                <input asp-for="Page.Slug" class="form-control" />
+                            </div>
+                            <span asp-validation-for="Page.Slug" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Huvudinnehåll</label>
+                            <div id="quill-editor" style="height: 250px;"></div>
+                            <input type="hidden" asp-for="Page.Content" id="Content" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Vänsterkolumn</label>
+                            <div id="quill-left" style="height: 150px;"></div>
+                            <input type="hidden" asp-for="Page.LeftColumnContent" id="LeftColumnContent" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Footer-innehåll</label>
+                            <div id="quill-footer" style="height: 150px;"></div>
+                            <input type="hidden" asp-for="Page.FooterContent" id="FooterContent" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Page.ImageUrl" class="form-label fw-semibold">Bild-URL</label>
+                            <input asp-for="Page.ImageUrl" class="form-control" />
+                        </div>
+
+                        <!-- Rubrik-inställningar -->
+                        <div class="card mb-4 border-0 bg-light rounded-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-type me-2"></i>Rubrikinställningar</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Storlek</label>
+                                        <select asp-for="Page.TitleSize" class="form-select">
+                                            <option value="fs-4">Liten</option>
+                                            <option value="display-6">Medium</option>
+                                            <option value="display-5">Stor</option>
+                                            <option value="display-4">Extra stor</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Färg</label>
+                                        <input asp-for="Page.TitleColor" type="color" class="form-control form-control-color w-100" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Justering</label>
+                                        <select asp-for="Page.TitleAlignment" class="form-select">
+                                            <option value="text-start">Vänster</option>
+                                            <option value="text-center">Centrerad</option>
+                                            <option value="text-end">Höger</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Text-inställningar -->
+                        <div class="card mb-4 border-0 bg-light rounded-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-paragraph me-2"></i>Textinställningar</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Storlek</label>
+                                        <select asp-for="Page.ContentSize" class="form-select">
+                                            <option value="fs-6">Liten</option>
+                                            <option value="fs-5">Normal</option>
+                                            <option value="fs-4">Stor</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Färg</label>
+                                        <input asp-for="Page.ContentColor" type="color" class="form-control form-control-color w-100" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Typsnitt</label>
+                                        <select asp-for="Page.ContentFont" class="form-select">
+                                            <option value="sans-serif">Sans-serif</option>
+                                            <option value="serif">Serif</option>
+                                            <option value="monospace">Monospace</option>
+                                            <option value="Georgia, serif">Georgia</option>
+                                            <option value="Arial, sans-serif">Arial</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bild-inställningar -->
+                        <div class="card mb-4 border-0 bg-light rounded-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-image me-2"></i>Bildinställningar</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Storlek</label>
+                                        <select asp-for="Page.ImageSize" class="form-select">
+                                            <option value="w-25">Liten</option>
+                                            <option value="w-50">Medium</option>
+                                            <option value="w-75">Stor</option>
+                                            <option value="w-100">Full bredd</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Justering</label>
+                                        <select asp-for="Page.ImageAlignment" class="form-select">
+                                            <option value="text-start">Vänster</option>
+                                            <option value="text-center">Centrerad</option>
+                                            <option value="text-end">Höger</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Rundade hörn</label>
+                                        <div class="form-check mt-2">
+                                            <input asp-for="Page.ImageRounded" class="form-check-input" type="checkbox" />
+                                            <label class="form-check-label">Aktivera</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-save me-2"></i>Spara
+                            </button>
+                            <a href="/Admin" class="btn btn-outline-secondary px-4">Avbryt</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        var toolbarOptions = [
+        ['bold', 'italic', 'underline', 'strike'],
+        [{ 'font': [] }],
+        [{ 'size': ['small', false, 'large', 'huge'] }],
+        [{ 'color': [] }, { 'background': [] }],
+        [{ 'align': [] }],
+        ['link'],
+        ['clean']
+        ];
+
+        var quillMain = new Quill('#quill-editor', { theme: 'snow', modules: { toolbar: toolbarOptions } });
+        var quillLeft = new Quill('#quill-left', { theme: 'snow', modules: { toolbar: toolbarOptions } });
+        var quillFooter = new Quill('#quill-footer', { theme: 'snow', modules: { toolbar: toolbarOptions } });
+
+        var contentInput = document.getElementById('Content');
+        var leftInput = document.getElementById('LeftColumnContent');
+        var footerInput = document.getElementById('FooterContent');
+
+        if (contentInput.value) quillMain.root.innerHTML = contentInput.value;
+        if (leftInput.value) quillLeft.root.innerHTML = leftInput.value;
+        if (footerInput.value) quillFooter.root.innerHTML = footerInput.value;
+
+        document.getElementById('edit-form').addEventListener('submit', function () {
+        contentInput.value = quillMain.root.innerHTML;
+        leftInput.value = quillLeft.root.innerHTML;
+        footerInput.value = quillFooter.root.innerHTML;
+        });
+        });
+    </script>
+}

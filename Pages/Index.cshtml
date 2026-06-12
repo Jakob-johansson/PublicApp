@@ -1,0 +1,120 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Hem";
+}
+
+<!-- Hero -->
+<div class="hero-section text-center">
+    <h1 class="display-4 fw-bold mb-3">Bygg din hemsida på minuter</h1>
+    <p class="lead mb-4">Ett enkelt och kraftfullt verktyg för att skapa, hantera och publicera innehåll – utan tekniska förkunskaper.</p>
+    @if (User.Identity == null || !User.Identity.IsAuthenticated)
+    {
+        <a href="/Identity/Account/Register" class="btn btn-light btn-lg fw-bold px-5">Kom igång gratis</a>
+    }
+</div>
+
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <div class="container mt-5">
+        <div class="dashboard-section p-5 rounded-4 shadow-sm">
+            <h2 class="fw-bold mb-2">Välkommen tillbaka!</h2>
+            <p class="text-muted mb-4">Hantera dina sidor och innehåll från admin-panelen.</p>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <a href="/Admin" class="btn btn-primary w-100 py-3">
+                        <i class="bi bi-grid me-2"></i>Mina sidor
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="/Admin/Create" class="btn btn-outline-primary w-100 py-3">
+                        <i class="bi bi-plus-circle me-2"></i>Skapa ny sida
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Features -->
+    <div class="container mt-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Allt du behöver på ett ställe</h2>
+            <p class="text-muted">Enkelt, snabbt och användarvänligt.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 shadow-sm h-100">
+                    <div class="feature-icon mb-3"><i class="bi bi-lightning-charge-fill text-primary"></i></div>
+                    <h5 class="fw-bold">Snabbt</h5>
+                    <p class="text-muted">Skapa och publicera sidor på sekunder. Inga tekniska kunskaper krävs.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 shadow-sm h-100">
+                    <div class="feature-icon mb-3"><i class="bi bi-shield-lock-fill text-primary"></i></div>
+                    <h5 class="fw-bold">Säkert</h5>
+                    <p class="text-muted">Inloggningsskyddad admin-panel. Bara du har kontroll över ditt innehåll.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 shadow-sm h-100">
+                    <div class="feature-icon mb-3"><i class="bi bi-phone-fill text-primary"></i></div>
+                    <h5 class="fw-bold">Responsivt</h5>
+                    <p class="text-muted">Din sida ser bra ut på alla enheter – mobil, surfplatta och dator.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="container mt-5 mb-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Enkel prissättning</h2>
+            <p class="text-muted">Välj det paket som passar dig bäst.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="pricing-card p-4 rounded-4 shadow-sm text-center h-100">
+                    <h5 class="fw-bold">Basic</h5>
+                    <div class="price my-3">Gratis</div>
+                    <ul class="list-unstyled text-muted mb-4">
+                        <li class="mb-2"><i class="bi bi-check text-success"></i> 5 sidor</li>
+                        <li class="mb-2"><i class="bi bi-check text-success"></i> Admin-panel</li>
+                        <li class="mb-2"><i class="bi bi-check text-success"></i> SSL-certifikat</li>
+                    </ul>
+                    <a href="/Identity/Account/Register" class="btn btn-outline-primary w-100">Kom igång</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pricing-card pricing-featured p-4 rounded-4 shadow text-center h-100">
+                    <div class="badge bg-white text-primary mb-2">Populärast</div>
+                    <h5 class="fw-bold">Pro</h5>
+                    <div class="price my-3">99 kr/mån</div>
+                    <ul class="list-unstyled mb-4" style="color: rgba(255,255,255,0.9)">
+                        <li class="mb-2"><i class="bi bi-check"></i> 100 sidor</li>
+                        <li class="mb-2"><i class="bi bi-check"></i> Admin-panel</li>
+                        <li class="mb-2"><i class="bi bi-check"></i> SSL-certifikat</li>
+                        <li class="mb-2"><i class="bi bi-check"></i> Eget domännamn</li>
+                    </ul>
+                    <a href="/Identity/Account/Register" class="btn btn-light w-100 fw-bold">Kom igång</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pricing-card p-4 rounded-4 shadow-sm text-center h-100">
+                    <h5 class="fw-bold">Enterprise</h5>
+                    <div class="price my-3">299 kr/mån</div>
+                    <ul class="list-unstyled text-muted mb-4">
+                        <li class="mb-2"><i class="bi bi-check text-success"></i> Obegränsat antal sidor</li>
+                        <li class="mb-2"><i class="bi bi-check text-success"></i> Admin-panel</li>
+                        <li class="mb-2"><i class="bi bi-check text-success"></i> SSL-certifikat</li>
+                        <li class="mb-2"><i class="bi bi-check text-success"></i> Eget domännamn</li>
+                        <li class="mb-2"><i class="bi bi-check text-success"></i> Prioriterad support</li>
+                    </ul>
+                    <a href="/Identity/Account/Register" class="btn btn-outline-primary w-100">Kom igång</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

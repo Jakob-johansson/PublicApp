@@ -1,0 +1,87 @@
+﻿@page "/{slug}"
+@model PublicApp.Pages.PageViewModel
+@{
+    ViewData["Title"] = Model.CurrentPage?.Title;
+}
+
+<div class="container mt-5">
+    @if (Model.CurrentPage != null)
+    {
+        <div class="row g-4">
+            <!-- Vänsterkolumn -->
+            @if (!string.IsNullOrEmpty(Model.CurrentPage.LeftColumnContent))
+            {
+                <div class="col-lg-3">
+                    <div class="sticky-top pt-2">
+                        <div class="border-start border-3 border-primary ps-3">
+                            @Html.Raw(Model.CurrentPage.LeftColumnContent)
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Huvudinnehåll -->
+            <div class="@(!string.IsNullOrEmpty(Model.CurrentPage.LeftColumnContent) ? "col-lg-9" : "col-12")">
+                <div class="row justify-content-center">
+                    <div class="@(!string.IsNullOrEmpty(Model.CurrentPage.LeftColumnContent) ? "col-12" : "col-lg-8")">
+
+                        @if (!string.IsNullOrEmpty(Model.CurrentPage.ImageUrl))
+                        {
+                            <div class="@Model.CurrentPage.ImageAlignment mb-4">
+                                <img src="@Model.CurrentPage.ImageUrl"
+                                     class="img-fluid @Model.CurrentPage.ImageSize @(Model.CurrentPage.ImageRounded ? "rounded-4 shadow-sm" : "")"
+                                     alt="@Model.CurrentPage.Title"
+                                     style="max-height: 400px; object-fit: cover;" />
+                            </div>
+                        }
+
+                        <h1 class="fw-bold mb-3 @Model.CurrentPage.TitleSize @Model.CurrentPage.TitleAlignment"
+                            style="color: @Model.CurrentPage.TitleColor">
+                            @Model.CurrentPage.Title
+                        </h1>
+
+                        <hr class="mb-4" />
+                        <div class="mb-5 @Model.CurrentPage.ContentSize"
+                             style="color: @Model.CurrentPage.ContentColor; font-family: @Model.CurrentPage.ContentFont; line-height: 1.8;">
+                             @Html.Raw(Model.ProcessedContent)
+                        </div>
+
+                        @if (Model.CurrentPage.Links != null && Model.CurrentPage.Links.Any())
+                        {
+                            <div class="mt-4 mb-4">
+                                <h5 class="fw-bold mb-3">Länkar</h5>
+                                <ul class="list-unstyled">
+                                    @foreach (var link in Model.CurrentPage.Links)
+                                    {
+                                        <li class="mb-2">
+                                            <a href="@link.Url" target="_blank" class="text-decoration-none">
+                                                <i class="bi bi-arrow-right-circle me-2 text-primary"></i>@link.Title
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        <p class="text-muted small">
+                            <i class="bi bi-eye me-1"></i>@Model.CurrentPage.OrderCount besökare
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer-innehåll -->
+        @if (!string.IsNullOrEmpty(Model.CurrentPage.FooterContent))
+        {
+            <div class="row mt-5">
+                <div class="col-12">
+                    <hr>
+                    <div class="text-muted">
+                        @Html.Raw(Model.CurrentPage.FooterContent)
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

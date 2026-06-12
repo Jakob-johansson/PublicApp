@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="../Publicapp.Application/PublicApp.Application.csproj" Id="eeb01fe2-f169-443d-a070-09d39b984ae6" />
+  </Folder>
+  <Folder Name="/Core/">
+    <Project Path="../PublicApp.Core/PublicApp.Core.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="../PublicApp.Infrastructure/PublicApp.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="../PublicApp.API/PublicApp.API.csproj" Id="5fa2e403-c779-4be8-9bed-f51df245ecf6" />
+    <Project Path="PublicApp.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,52 @@
+﻿@page
+@model PublicApp.Pages.Admin.CreateModel
+@{
+    ViewData["Title"] = "Skapa ny sida";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm rounded-4 border-0">
+                <div class="card-body p-5">
+                    <h2 class="fw-bold mb-4">Skapa ny sida</h2>
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label asp-for="Page.Title" class="form-label fw-semibold">Titel</label>
+                            <input asp-for="Page.Title" class="form-control form-control-lg" placeholder="Ex: Om oss" />
+                            <span asp-validation-for="Page.Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Page.Slug" class="form-label fw-semibold">Slug (URL)</label>
+                            <div class="input-group">
+                                <span class="input-group-text text-muted">/</span>
+                                <input asp-for="Page.Slug" class="form-control" placeholder="Ex: om-oss" />
+                            </div>
+                            <span asp-validation-for="Page.Slug" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Page.Content" class="form-label fw-semibold">Innehåll</label>
+                            <textarea asp-for="Page.Content" class="form-control" rows="6" placeholder="Skriv innehållet här..."></textarea>
+                            <span asp-validation-for="Page.Content" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Page.ImageUrl" class="form-label fw-semibold">Bild-URL</label>
+                            <input asp-for="Page.ImageUrl" class="form-control" placeholder="https://..." />
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-save me-2"></i>Spara
+                            </button>
+                            <a href="/Admin" class="btn btn-outline-secondary px-4">Avbryt</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
